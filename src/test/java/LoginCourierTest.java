@@ -1,4 +1,6 @@
+import io.qameta.allure.Description;
 import io.qameta.allure.Step;
+import io.qameta.allure.junit4.DisplayName;
 import model.CourierLoginModel;
 import model.CourierModel;
 import org.junit.After;
@@ -24,6 +26,8 @@ public class LoginCourierTest extends BaseApiTest{;
         password = getPassword();
     }
     @Test
+    @DisplayName("Проверка авторизации курьера") // имя теста
+    @Description("Проверка, что при авторизации курьер получает код 200 ОК, тело ответа не пустое") // описание теста
     public void testLoginCourier200() {
         CourierModel courier = new CourierModel(login, password, FIRSTNAME);
         createCourier(courier)
@@ -49,6 +53,8 @@ public class LoginCourierTest extends BaseApiTest{;
     }
 
             @Test
+            @DisplayName("Проверка ошибки при авторизации курьера с неверным паролем")
+            @Description("Проверка, что при авторизации с неверным паролем получаем ошибку 404 и сообщение \"Учетная запись не найдена\"")
             public void testLoginCourier404UncorrectPassword() {
                 CourierModel courier = new CourierModel(login, password, FIRSTNAME);
                 createCourier(courier)
@@ -63,6 +69,8 @@ public class LoginCourierTest extends BaseApiTest{;
             }
 
     @Test
+    @DisplayName("Проверка ошибки при авторизации курьера с пустым логином")
+    @Description("Проверка, что при авторизации с пустым логином получаем ошибку 400 и сообщение \"Недостаточно данных для входа\"")
     public void testLoginCourier400Login() {
         CourierModel courier = new CourierModel(login, password, FIRSTNAME);
         createCourier(courier)
@@ -77,6 +85,8 @@ public class LoginCourierTest extends BaseApiTest{;
     }
 
     @Test
+    @DisplayName("Проверка ошибки при авторизации курьера с пустым паролем")
+    @Description("Проверка, что при авторизации с пустым паролем получаем ошибку 400 и сообщение \"Недостаточно данных для входа\"")
     public void testLoginCourier400Password() {
         CourierModel courier = new CourierModel(login, password, FIRSTNAME);
         createCourier(courier)
@@ -91,6 +101,8 @@ public class LoginCourierTest extends BaseApiTest{;
                 .body("message", equalTo("Недостаточно данных для входа"));//проверил через постман, там тоже 504
     }
     @Test
+    @DisplayName("Проверка авторизации с несуществующими данными курьера")
+    @Description("Проверка, что при вводе неверного логина и пароля при авторизации получаем ошибку 404 и сообщение \"Учетная запись не найдена\"")
     public void testLoginCourier404UserNotFound() {
         CourierLoginModel courierLogin =
                 new CourierLoginModel("ляляляляяляля", "lol000");

@@ -1,3 +1,5 @@
+import io.qameta.allure.Description;
+import io.qameta.allure.junit4.DisplayName;
 import model.OrderModel;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -24,6 +26,8 @@ public class CreateOrderTest extends BaseApiTest{
                 {new String[]{}}
         });
     }@Test
+    @DisplayName("Проверка успешного создания заказа")
+    @Description("Проверка, что при создании заказа получаем код 201ок и не пустой параметр track в теле")
     public void testCreateOrder() {
         OrderModel order = new OrderModel(
                 "я",
