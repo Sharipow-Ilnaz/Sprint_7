@@ -5,9 +5,8 @@ import model.CourierModel;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
-
+import static org.apache.http.HttpStatus.*;
 import static data.CourierData.*;
-import static org.hamcrest.CoreMatchers.notNullValue;
 import static org.hamcrest.Matchers.equalTo;
 import static steps.CourierSteps.*;
 
@@ -30,7 +29,7 @@ public class CreateCourierTest extends BaseApiTest {
         createCourier(courier)
                 .then()
                 .log().all()
-                .statusCode(201)
+                .statusCode(SC_CREATED)
                 .body("ok", equalTo(true));
         courierId=getCourierId(login,password);
     }
@@ -40,7 +39,7 @@ public class CreateCourierTest extends BaseApiTest {
         if (courierId != null) {
             deleteCourier(courierId)
                     .then()
-                    .statusCode(200);
+                    .statusCode(SC_OK);
         }
     }
     @Test
@@ -50,11 +49,11 @@ public class CreateCourierTest extends BaseApiTest {
         CourierModel courier = new CourierModel(login, password, FIRSTNAME);
         createCourier(courier)
                 .then()
-                .statusCode(201);
+                .statusCode(SC_CREATED);
         courierId = getCourierId(login, password);
         createCourier(courier)
                 .then()
-                .statusCode(409)
+                .statusCode(SC_CONFLICT)
                 .body("message", equalTo("Этот логин уже используется"));//ожидаемый не соотвутсвует реальному, баг, не стал исправлять тест
     }
     @Test
@@ -65,7 +64,7 @@ public class CreateCourierTest extends BaseApiTest {
 
         createCourier(courier)
                 .then()
-                .statusCode(400)
+                .statusCode(SC_BAD_REQUEST)
                 .body("message", equalTo( "Недостаточно данных для создания учетной записи"));
     }
     @Test
@@ -76,7 +75,7 @@ public class CreateCourierTest extends BaseApiTest {
 
         createCourier(courier)
                 .then()
-                .statusCode(400)
+                .statusCode(SC_BAD_REQUEST)
                 .body("message", equalTo( "Недостаточно данных для создания учетной записи"));
     }
 }

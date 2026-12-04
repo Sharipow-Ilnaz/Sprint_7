@@ -6,7 +6,7 @@ import model.CourierModel;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
-
+import static org.apache.http.HttpStatus.*;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -32,11 +32,11 @@ public class LoginCourierTest extends BaseApiTest{;
         CourierModel courier = new CourierModel(login, password, FIRSTNAME);
         createCourier(courier)
                 .then()
-                .statusCode(201);
+                .statusCode(SC_CREATED);
         CourierLoginModel courierLogin = new CourierLoginModel(login, password);
         courierId = loginCourier(courierLogin)
                 .then()
-                .statusCode(200)
+                .statusCode(SC_OK)
                 .body("id", notNullValue())
                 .extract()
                 .path("id");
@@ -48,7 +48,7 @@ public class LoginCourierTest extends BaseApiTest{;
             deleteCourier(courierId)
             .then()
                     .log().all()
-                    .statusCode(200);
+                    .statusCode(SC_OK);
         }
     }
 
@@ -59,12 +59,12 @@ public class LoginCourierTest extends BaseApiTest{;
                 CourierModel courier = new CourierModel(login, password, FIRSTNAME);
                 createCourier(courier)
                         .then()
-                        .statusCode(201);
+                        .statusCode(SC_CREATED);
                 courierId = getCourierId(login, password);
                 CourierLoginModel courierLogin = new CourierLoginModel(login, "lol");
                 loginCourier(courierLogin)
                         .then()
-                        .statusCode(404)
+                        .statusCode(SC_NOT_FOUND)
                         .body("message", equalTo("Учетная запись не найдена"));
             }
 
@@ -75,12 +75,12 @@ public class LoginCourierTest extends BaseApiTest{;
         CourierModel courier = new CourierModel(login, password, FIRSTNAME);
         createCourier(courier)
                 .then()
-                .statusCode(201);
+                .statusCode(SC_CREATED);
         courierId = getCourierId(login, password);
         CourierLoginModel courierLogin = new CourierLoginModel(null, password);
         loginCourier(courierLogin)
                 .then()
-                .statusCode(400)
+                .statusCode(SC_BAD_REQUEST)
                 .body("message", equalTo("Недостаточно данных для входа"));
     }
 
@@ -91,13 +91,13 @@ public class LoginCourierTest extends BaseApiTest{;
         CourierModel courier = new CourierModel(login, password, FIRSTNAME);
         createCourier(courier)
                 .then()
-                .statusCode(201);
+                .statusCode(SC_CREATED);
         courierId = getCourierId(login, password);
         Map<String, String> courierLogin = new HashMap<>();
         courierLogin.put("login", login);
         loginCourier(courierLogin)
                 .then()
-                .statusCode(400)//тест падает с ошибкой 504, отправляется только логин, всё должно работать, тест без логина выше проходит, пробовал с null вместо пароля - 504 ошибка.
+                .statusCode(SC_BAD_REQUEST)//тест падает с ошибкой 504, отправляется только логин, всё должно работать, тест без логина выше проходит, пробовал с null вместо пароля - 504 ошибка.
                 .body("message", equalTo("Недостаточно данных для входа"));//проверил через постман, там тоже 504
     }
     @Test
@@ -109,7 +109,7 @@ public class LoginCourierTest extends BaseApiTest{;
 
         loginCourier(courierLogin)
                 .then()
-                .statusCode(404)
+                .statusCode(SC_NOT_FOUND)
                 .body("message", equalTo("Учетная запись не найдена"));
     }
     }

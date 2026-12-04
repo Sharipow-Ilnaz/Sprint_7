@@ -8,6 +8,7 @@ import java.util.Arrays;
 import java.util.Collection;
 import static org.hamcrest.CoreMatchers.notNullValue;
 import static steps.OrderSteps.orderCreate;
+import static org.apache.http.HttpStatus.*;
 
 @RunWith(Parameterized.class)
 public class CreateOrderTest extends BaseApiTest{
@@ -43,7 +44,7 @@ public class CreateOrderTest extends BaseApiTest{
 
         orderCreate(order)
                 .then()
-                .statusCode(201)
+                .statusCode(SC_CREATED)
                 .body("track", notNullValue());
     }
 }
