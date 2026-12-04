@@ -24,22 +24,21 @@ public class LoginCourierTest extends BaseApiTest{;
     public void setUpCourierData() {
         login = getLogin();
         password = getPassword();
+        CourierModel courier = new CourierModel(login, password, FIRSTNAME);
+        createCourier(courier)
+                .then()
+                .statusCode(SC_CREATED);
+        courierId = getCourierId(login, password);
     }
     @Test
     @DisplayName("Проверка авторизации курьера") // имя теста
     @Description("Проверка, что при авторизации курьер получает код 200 ОК, тело ответа не пустое") // описание теста
     public void testLoginCourier200() {
-        CourierModel courier = new CourierModel(login, password, FIRSTNAME);
-        createCourier(courier)
-                .then()
-                .statusCode(SC_CREATED);
         CourierLoginModel courierLogin = new CourierLoginModel(login, password);
-        courierId = loginCourier(courierLogin)
+        loginCourier(courierLogin)
                 .then()
                 .statusCode(SC_OK)
-                .body("id", notNullValue())
-                .extract()
-                .path("id");
+                .body("id", notNullValue());
     }
     @Step("Удаление курьера")
     @After
@@ -56,11 +55,6 @@ public class LoginCourierTest extends BaseApiTest{;
             @DisplayName("Проверка ошибки при авторизации курьера с неверным паролем")
             @Description("Проверка, что при авторизации с неверным паролем получаем ошибку 404 и сообщение \"Учетная запись не найдена\"")
             public void testLoginCourier404UncorrectPassword() {
-                CourierModel courier = new CourierModel(login, password, FIRSTNAME);
-                createCourier(courier)
-                        .then()
-                        .statusCode(SC_CREATED);
-                courierId = getCourierId(login, password);
                 CourierLoginModel courierLogin = new CourierLoginModel(login, "lol");
                 loginCourier(courierLogin)
                         .then()
@@ -72,11 +66,6 @@ public class LoginCourierTest extends BaseApiTest{;
     @DisplayName("Проверка ошибки при авторизации курьера с пустым логином")
     @Description("Проверка, что при авторизации с пустым логином получаем ошибку 400 и сообщение \"Недостаточно данных для входа\"")
     public void testLoginCourier400Login() {
-        CourierModel courier = new CourierModel(login, password, FIRSTNAME);
-        createCourier(courier)
-                .then()
-                .statusCode(SC_CREATED);
-        courierId = getCourierId(login, password);
         CourierLoginModel courierLogin = new CourierLoginModel(null, password);
         loginCourier(courierLogin)
                 .then()
@@ -88,11 +77,6 @@ public class LoginCourierTest extends BaseApiTest{;
     @DisplayName("Проверка ошибки при авторизации курьера с пустым паролем")
     @Description("Проверка, что при авторизации с пустым паролем получаем ошибку 400 и сообщение \"Недостаточно данных для входа\"")
     public void testLoginCourier400Password() {
-        CourierModel courier = new CourierModel(login, password, FIRSTNAME);
-        createCourier(courier)
-                .then()
-                .statusCode(SC_CREATED);
-        courierId = getCourierId(login, password);
         Map<String, String> courierLogin = new HashMap<>();
         courierLogin.put("login", login);
         loginCourier(courierLogin)

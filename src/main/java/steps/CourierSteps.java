@@ -7,6 +7,7 @@ import static data.CourierData.*;
 import static io.restassured.RestAssured.given;
 import io.qameta.allure.Step;
 import java.util.Map;
+import static org.apache.http.HttpStatus.SC_OK;
 
 public class CourierSteps {
     @Step("Создание курьера")
@@ -53,7 +54,7 @@ public class CourierSteps {
     public static int getCourierId(String login, String password) {
         return loginCourier(new CourierLoginModel(login, password))
                 .then()
-                .statusCode(200)
+                .statusCode(SC_OK)
                 .extract()
                 .path("id");
     }
